@@ -29,8 +29,7 @@ class SaaSGitLabService(GitLabService):
         external_token_manager: bool = False,
         base_domain: str | None = None,
     ):
-        # Default to GITLAB_HOST env var for self-hosted GitLab support
-        if base_domain is None and GITLAB_HOST and GITLAB_HOST != 'gitlab.com':
+        if base_domain is None:
             base_domain = GITLAB_HOST
 
         logger.info(

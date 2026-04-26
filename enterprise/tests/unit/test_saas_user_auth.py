@@ -421,8 +421,8 @@ class TestGetProviderTokensGitLabHost:
         mock_session.execute.assert_called_once()
 
     @pytest.mark.asyncio
-    async def test_host_remains_none_for_default_gitlab_com(self):
-        """host stays None when GITLAB_HOST is the default 'gitlab.com'."""
+    async def test_host_is_gitlab_com_by_default(self):
+        """host is populated from GITLAB_HOST even when it's the default 'gitlab.com'."""
         with (
             patch('server.auth.saas_user_auth.token_manager') as mock_tm,
             patch('server.auth.saas_user_auth.a_session_maker') as mock_session_maker,
@@ -435,7 +435,7 @@ class TestGetProviderTokensGitLabHost:
             result = await user_auth.get_provider_tokens()
 
         assert ProviderType.GITLAB in result
-        assert result[ProviderType.GITLAB].host is None
+        assert result[ProviderType.GITLAB].host == 'gitlab.com'
         mock_session.execute.assert_called_once()
 
 

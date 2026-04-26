@@ -35,8 +35,8 @@ class TestSaaSGitLabServiceInit:
 
         assert service.BASE_URL == 'https://other.host/api/v4'
 
-    def test_base_domain_none_when_default_gitlab_com(self):
-        """BASE_URL stays as default gitlab.com when GITLAB_HOST is 'gitlab.com'."""
+    def test_base_url_is_gitlab_com_when_default(self):
+        """BASE_URL points at gitlab.com when GITLAB_HOST is the default."""
         with patch(
             'integrations.gitlab.gitlab_service.GITLAB_HOST', 'gitlab.com'
         ):

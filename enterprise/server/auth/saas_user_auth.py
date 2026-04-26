@@ -208,7 +208,7 @@ class SaasUserAuth(UserAuth):
                         if idp_type == ProviderType.BITBUCKET_DATA_CENTER:
                             host = BITBUCKET_DATA_CENTER_HOST or None
                         elif idp_type == ProviderType.GITLAB:
-                            host = GITLAB_HOST if GITLAB_HOST != 'gitlab.com' else None
+                            host = GITLAB_HOST
 
                     provider_token = await token_manager.get_idp_token(
                         access_token.get_secret_value(),
