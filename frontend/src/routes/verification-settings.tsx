@@ -18,6 +18,12 @@ const VERIFICATION_SCHEMA_EXCLUDE_KEYS = new Set([
   "security_analyzer",
 ]);
 
+// Exclude legacy fields that are already rendered by the conversation_settings section above
+const AGENT_VERIFICATION_EXCLUDE_KEYS = new Set([
+  "confirmation_mode",
+  "security_analyzer",
+]);
+
 function VerificationSettingsHeader({
   confirmationMode,
   securityAnalyzer,
@@ -172,20 +178,29 @@ export function VerificationSettingsScreen({
   );
 
   return (
-    <SdkSectionPage
-      scope={scope}
-      settingsSource="conversation_settings"
-      sectionKeys={["verification"]}
-      excludeKeys={VERIFICATION_SCHEMA_EXCLUDE_KEYS}
-      header={buildHeader}
-      extraDirty={confirmationModeDirty || securityAnalyzerDirty}
-      buildPayload={buildPayload}
-      onSaveSuccess={() => {
-        setConfirmationModeDirty(false);
-        setSecurityAnalyzerDirty(false);
-      }}
-      testId={testId}
-    />
+    <div className="flex flex-col gap-8">
+      <SdkSectionPage
+        scope={scope}
+        settingsSource="conversation_settings"
+        sectionKeys={["verification"]}
+        excludeKeys={VERIFICATION_SCHEMA_EXCLUDE_KEYS}
+        header={buildHeader}
+        extraDirty={confirmationModeDirty || securityAnalyzerDirty}
+        buildPayload={buildPayload}
+        onSaveSuccess={() => {
+          setConfirmationModeDirty(false);
+          setSecurityAnalyzerDirty(false);
+        }}
+        testId={testId}
+      />
+      <SdkSectionPage
+        scope={scope}
+        settingsSource="agent_settings"
+        sectionKeys={["verification"]}
+        excludeKeys={AGENT_VERIFICATION_EXCLUDE_KEYS}
+        testId={`${testId}-critic`}
+      />
+    </div>
   );
 }
 
